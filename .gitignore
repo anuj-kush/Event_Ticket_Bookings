@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Django
+*.sqlite3
+media/
+staticfiles/
+
+# Secrets
+credential.txt
+.env
+.env.*
+!.env.example
+
+# React
+node_modules/
+dist/
+
+# IDE
+.vscode/
