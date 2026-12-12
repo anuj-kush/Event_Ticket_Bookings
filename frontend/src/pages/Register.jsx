@@ -43,21 +43,21 @@ function Register() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
+    <div className="min-h-screen w-full bg-slate-950 flex items-start justify-center px-3 py-6 sm:items-center">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-slate-900 p-8 rounded-xl shadow-lg"
+        className="w-full max-w-md min-w-0 bg-slate-900 p-5 sm:p-8 rounded-xl shadow-lg"
       >
-        <h1 className="text-3xl font-bold text-white mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">
           Create Account
         </h1>
 
-        <p className="text-slate-400 mb-6">
+        <p className="text-sm sm:text-base text-slate-400 mb-6">
           Register to book your event tickets.
         </p>
 
         {error && (
-          <p className="bg-red-500/10 text-red-400 p-3 rounded mb-4">
+          <p className="break-words bg-red-500/10 text-red-400 p-3 rounded mb-4">
             {error}
           </p>
         )}
@@ -68,7 +68,7 @@ function Register() {
           value={formData.username}
           onChange={handleChange}
           required
-          className="w-full p-3 mb-4 rounded bg-slate-800 text-white border border-slate-700"
+          className="w-full min-w-0 box-border p-3 mb-4 rounded bg-slate-800 text-white border border-slate-700"
           placeholder="Enter username"
         />
 
@@ -79,7 +79,7 @@ function Register() {
           value={formData.email}
           onChange={handleChange}
           required
-          className="w-full p-3 mb-4 rounded bg-slate-800 text-white border border-slate-700"
+          className="w-full min-w-0 box-border p-3 mb-4 rounded bg-slate-800 text-white border border-slate-700"
           placeholder="Enter email"
         />
 
@@ -90,19 +90,19 @@ function Register() {
           value={formData.password}
           onChange={handleChange}
           required
-          className="w-full p-3 mb-6 rounded bg-slate-800 text-white border border-slate-700"
+          className="w-full min-w-0 box-border p-3 mb-6 rounded bg-slate-800 text-white border border-slate-700"
           placeholder="Create password"
         />
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold p-3 rounded"
+          className="w-full box-border bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold p-3 rounded"
         >
           {loading ? 'Creating Account...' : 'Register'}
         </button>
 
-        <p className="text-center text-slate-400 mt-5">
+        <p className="text-center text-sm sm:text-base text-slate-400 mt-5">
           Already have an account?{' '}
           <Link to="/login" className="text-indigo-400 hover:underline">
             Login
