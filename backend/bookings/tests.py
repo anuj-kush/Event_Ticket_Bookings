@@ -7,6 +7,7 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from accounts.models import User
+from bookings.models import Booking
 from events.models import Event
 
 
@@ -280,4 +281,60 @@ class BookingAPITests(APITestCase):
 
         self.event.refresh_from_db()
         self.assertEqual(self.event.available_seats, 10)
+
+    
+    def test_unauthenticated_user_cannot_book_tickets(self):
+        response = self.client.post(
+            f"/api/events/{self.event.id}/book/",
+            {"tickets": 2},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_401_UNAUTHORIZED,
+        )
+
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.available_seats, 10)
+
+    
+    def test_booking_returns_404_for_nonexistent_event(self):
+        self.client.force_authenticate(user=self.customer)
+
+        response = self.client.post(
+            "/api/events/99999/book/",
+            {"tickets": 2},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_404_NOT_FOUND,
+        )
+
+        self.assertEqual(
+            Booking.objects.count(),
+            0,
+        )
+    
+    def test_booking_rejects_negative_tickets(self):
+        self.client.force_authenticate(user=self.customer)
+
+        response = self.client.post(
+            f"/api/events/{self.event.id}/book/",
+            {"tickets": -1},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.available_seats, 10)
+
+
+
 
