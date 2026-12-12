@@ -6,6 +6,7 @@ from bookings.views import (
     MyBookingsView,
     CancelBookingView,
     AddSeatsView,
+    AdminBookingsView,
 )
 
 urlpatterns = [
@@ -29,4 +30,9 @@ urlpatterns = [
         CancelBookingView.as_view(),
         name="cancel-booking",
     ),
+    path(
+    "admin/bookings/",
+    AdminBookingsView.as_view(),
+    name="admin-bookings"
+),
 ]

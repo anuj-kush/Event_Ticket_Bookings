@@ -34,3 +34,38 @@ class BookingSerializer(serializers.ModelSerializer):
             "status",
         ]
         read_only_fields = fields
+class AdminBookingSerializer(serializers.ModelSerializer):
+    customer_username = serializers.CharField(
+        source="user.username",
+        read_only=True
+    )
+
+    customer_email = serializers.EmailField(
+        source="user.email",
+        read_only=True
+    )
+
+    event_name = serializers.CharField(
+        source="event.name",
+        read_only=True
+    )
+
+    event_date_time = serializers.DateTimeField(
+        source="event.date_time",
+        read_only=True
+    )
+
+    class Meta:
+        model = Booking
+        fields = [
+            "id",
+            "customer_username",
+            "customer_email",
+            "event",
+            "event_name",
+            "event_date_time",
+            "tickets",
+            "total_price",
+            "booked_at",
+            "status",
+        ]

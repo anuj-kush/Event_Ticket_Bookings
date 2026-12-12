@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from events.models import Event
 from bookings.models import Booking
 from bookings.serializers import (
+    AdminBookingSerializer,
     BookingCreateSerializer,
     AddSeatsSerializer,
     BookingSerializer,
@@ -142,3 +143,12 @@ class AddSeatsView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+class AdminBookingsView(generics.ListAPIView):
+    serializer_class = AdminBookingSerializer
+    permission_classes = [IsAuthenticated, IsAdminRole]
+
+    def get_queryset(self):
+        return Booking.objects.select_related(
+            "user",
+            "event"
+        ).all().order_by("-booked_at")
