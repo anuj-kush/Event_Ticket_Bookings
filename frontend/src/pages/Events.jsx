@@ -230,11 +230,17 @@ function Events() {
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {events.map((event) => (
-            <div
-              key={event.id}
-              className="bg-slate-900 border border-slate-800 rounded-xl p-6"
-            >
+          {events.map((event) => {
+  const isPastEvent = new Date(event.date_time) <= new Date()
+  const isSoldOut = event.available_seats <= 0
+  const isBookingDisabled =
+    isPastEvent || isSoldOut || bookingId === event.id
+
+  return (
+    <div
+      key={event.id}
+      className="bg-slate-900 border border-slate-800 rounded-xl p-6"
+    >
               <span className="text-indigo-400 text-sm">
                 {event.category}
               </span>
@@ -260,21 +266,21 @@ function Events() {
               </p>
 
               <button
-                onClick={() => handleBook(event)}
-                disabled={
-                  event.available_seats === 0 ||
-                  bookingId === event.id
-                }
-                className="w-full mt-5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-700 disabled:cursor-not-allowed p-3 rounded-lg font-semibold"
-              >
-                {bookingId === event.id
-                  ? 'Booking...'
-                  : event.available_seats === 0
-                    ? 'Sold Out'
-                    : 'Book Tickets'}
-              </button>
+  onClick={() => handleBook(event)}
+  disabled={isBookingDisabled}
+  className="w-full mt-5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-700 disabled:cursor-not-allowed p-3 rounded-lg font-semibold"
+>
+  {bookingId === event.id
+    ? 'Booking...'
+    : isPastEvent
+      ? 'Event Ended'
+      : isSoldOut
+        ? 'Sold Out'
+        : 'Book Tickets'}
+</button>
             </div>
-          ))}
+                    )
+        })}
         </div>
       )}
     </div>

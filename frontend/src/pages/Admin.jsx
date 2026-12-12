@@ -256,7 +256,7 @@ function Admin() {
       {loading ? (
         <p className="text-slate-400">Loading events...</p>
       ) : events.length === 0 ? (
-        <p className="text-slate-400">No upcoming events found.</p>
+        <p className="text-slate-400">No events found. Create your first event.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {events.map((event) => (

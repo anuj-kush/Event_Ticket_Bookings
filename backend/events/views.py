@@ -13,24 +13,19 @@ class EventListCreateView(generics.ListCreateAPIView):
     serializer_class = EventSerializer
 
     def get_queryset(self):
-        return Event.objects.filter(
-            date_time__gt=timezone.now()
-        ).order_by("date_time")
+        return Event.objects.all().order_by("date_time")
 
     def get_permissions(self):
         if self.request.method == "POST":
             return [IsAdminRole()]
         return [AllowAny()]
 
-
 class EventSearchView(generics.ListAPIView):
     serializer_class = EventSerializer
     permission_classes = [AllowAny]
 
     def get_queryset(self):
-        queryset = Event.objects.filter(
-            date_time__gt=timezone.now()
-        ).order_by("date_time")
+        queryset = Event.objects.all().order_by("date_time")
 
         params = self.request.query_params
 
