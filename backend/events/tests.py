@@ -89,6 +89,15 @@ class EventAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
+    def test_public_user_can_search_events_by_name(self):
+        url = reverse("event-search")
+
+        response = self.client.get(url, {"search": "Django"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["name"], "Django Workshop")
+
     def test_duplicate_event_code_is_rejected(self):
         self.client.force_authenticate(user=self.admin)
 
