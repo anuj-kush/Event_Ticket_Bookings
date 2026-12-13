@@ -5,7 +5,7 @@ A full-stack event ticket booking application built using Django REST Framework 
 ## Tech Stack
 
 ### Backend
-- Python
+- Python 3.11+
 - Django
 - Django REST Framework
 - SQLite
@@ -28,47 +28,25 @@ A full-stack event ticket booking application built using Django REST Framework 
 - Book event tickets
 - View personal booking history
 - Cancel bookings before the event starts
-
-## Admin Demo Credentials
-
-Use the following credentials to access the Admin Dashboard and explore administrator features.
-
-| Field | Value |
-|---|---|
-| Login URL | http://localhost:5173/login |
-| Username | admin |
-| Password | Admin@12345 |
-| Role | Administrator |
-
-### Admin Dashboard Access
-
-1. Start the backend and frontend servers.
-2. Open the login page.
-3. Enter the admin credentials provided above.
-4. After successful login, you will be redirected to the Admin Dashboard.
-
-### Admin Features Available
-- Create, update, and delete events.
-- Add seats to existing events.
-- View all customer bookings.
-- Review booking details, customer information, and booking status.
-
-
+- View booking details and status
 
 ### Administrator
 - Create, update, and delete events
-- Add available seats to events
+- Add available seats to existing events
 - View all customer bookings
+- Review booking details and customer information
 - Access protected admin dashboard
 
-### Booking Rules
-- Customers cannot book past events.
+## Booking Rules
+
+- Customers cannot book events that have already started.
 - Ticket quantity must be at least one.
 - Customers cannot book more tickets than the available seats.
 - Booking price is stored at the time of booking.
 - Only the booking owner can cancel a booking.
 - Cancelled bookings restore the event's available seats.
 - A booking cannot be cancelled more than once.
+- Customers cannot access other customers' booking records.
 
 ## Project Structure
 
@@ -97,13 +75,23 @@ event-ticket-booking/
 ## Installation and Setup
 
 ### Prerequisites
-- Python 3.11+
+
+- Python 3.11 or later
 - Node.js and npm
 - Git
 
-### Backend Setup
+### 1. Clone the Repository
+
+bash
+git clone https://github.com/anuj-kush/Event_Ticket_Bookings.git
+cd Event_Ticket_Bookings
 
 
+### 2. Backend Setup
+
+Open a terminal and run:
+
+bash
 cd backend
 python -m venv .venv
 
@@ -116,29 +104,29 @@ powershell
 
 Install dependencies:
 
-
+bash
 pip install -r requirements.txt
 
 
 Apply database migrations:
 
-
+bash
 python manage.py migrate
 
 
-Start the backend:
+Start the backend development server:
 
-
+bash
 python manage.py runserver
 
 
 Backend URL: http://127.0.0.1:8000/
 
-### Frontend Setup
+### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal from the project root:
 
-
+bash
 cd frontend
 npm install
 npm run dev
@@ -185,60 +173,107 @@ The application uses JSON Web Token (JWT) authentication through Django REST Fra
 - Admin-only operations are protected using role-based permissions.
 - Customers can access only their own booking records.
 
+## Admin Account Setup
+
+Administrator access is protected by role-based permissions.
+
+For security reasons, real administrator passwords should not be committed to the repository. Configure an administrator account locally using the project's user model and admin-role configuration.
+
+After starting both servers, log in through:
+
+http://localhost:5173/login
+
 ## Running Tests
 
-From the backend directory:
+From the backend directory, activate the virtual environment and run:
 
-
+bash
 python manage.py test
 
 
 ### Backend Test Results
 
-- Total tests: 26
-- Passed: 26
-- Failed: 0
-- Execution time: 28.507 seconds
-- Django system check: No issues identified
+### Backend Test Results
 
-Detailed report: reports/backend-test-report.md
+The backend test suite was executed using Django's automated testing framework.
 
-## Test-Driven Development
+- Total tests:30
+- Passed:30
+- Failed:0
+- Django system check:No issues identified.
+- Test framework:Django REST Framework APITestCase
 
-The backend includes automated tests for application behavior. Development should follow the Red-Green-Refactor cycle:
+The tests cover user authentication, event management, event search, booking operations, cancellation, seat availability and role-based permissions.
+
+Detailed report: (reports/backend-test-report.md)
+
+## Test-Driven Development and Testing
+
+Automated backend tests are used to verify application behavior, including:
+
+- User registration and authentication
+- Event creation and permissions
+- Public event listing and search
+- Ticket booking and validation
+- Booking cancellation
+- Seat availability updates
+- Role-based access control
+
+Test coverage was expanded during development as additional behavior was verified.
+
+The intended TDD workflow is:
 
 1. Red: Write a test that fails for the expected behavior.
 2. Green: Implement the minimum code required to pass the test.
 3. Refactor: Improve the implementation while keeping tests passing.
 
+The project history and tests should be used to distinguish test-first development from tests added after implementation.
+
 ## Screenshots
 
-Add application screenshots to the screenshots/ directory and link them here.
+Add actual application screenshots to the screenshots/ directory and link them below.
 
-Suggested screenshots:
-- Registration and login
+Recommended screenshots:
+
+- Registration and login page
 - Events dashboard
 - Event search and filters
 - Booking confirmation
-- My Bookings
+- My Bookings page
 - Admin Dashboard
-- Admin Bookings
+- Admin Bookings page
 
 ## My AI Usage
 
-AI tools were used as development assistants during this project.
+### AI Tool Used
+
+- ChatGPT
 
 ### How AI Was Used
-- Understanding project requirements and planning implementation.
+
+ChatGPT was used as a development assistant during the project for:
+
+- Understanding project requirements and breaking them into implementation tasks.
 - Troubleshooting Django, React, and API integration issues.
-- Reviewing code and identifying potential improvements.
 - Understanding JWT authentication and role-based access control.
+- Reviewing code and identifying potential improvements.
 - Creating and debugging automated tests.
-- Improving documentation and setup instructions.
+- Understanding test failures and improving test coverage.
+- Improving README documentation and project explanations.
 
 ### My Learning and Reflection
 
-I used AI assistance to understand implementation choices and resolve development issues. I reviewed and tested the generated suggestions, integrated relevant changes into the project, and used the process to improve my understanding of Django REST Framework, React, API development, authentication, and testing.
+I used ChatGPT to support my learning and development process. I reviewed the suggestions, tested the relevant code, and made changes based on the project requirements.
+
+This process helped me improve my understanding of Django REST Framework, React, REST API development, authentication, authorization, database operations, and automated testing.
+
+AI assistance helped me work through development challenges, but I remained responsible for understanding, integrating, and testing the project implementation.
+
+### AI Conversation History
+
+The prompts/ directory contains the AI conversation history used during development, as required by the assessment.
+
+The conversation history should be retained in its original form, without rewriting or summarizing it. Sensitive credentials and personal information should be redacted.
 
 ## Future Improvements
 
@@ -246,7 +281,10 @@ I used AI assistance to understand implementation choices and resolve developmen
 - Email booking confirmations
 - Event image uploads
 - Cloud deployment
+- Additional automated frontend tests
 
 ## Author
 
 Anuj Kushwaha
+
+GitHub: https://github.com/anuj-kush
